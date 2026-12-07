@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vzorový web</title>
+<meta name="claude:search" content="Ukázkový web vymyšlené stavební firmy s interaktivní 3D animací stavby domu po fázích přímo v úvodu. Obsahuje služby, postup stavby propojený s animací, spolupráci a kontaktní formulář. Moderní responzivní firemní prezentace v bílé, grafitové a oranžové.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sebevědomá stavební firma, věcná, bez frází
+   IDEA: stavební výkres a staveniště – pevná mřížka, technické kóty, oranžová výstražná barva
+   PICTURE: živá 3D animace stavby jako hlavní obraz úvodu
+   COLOUR and TYPE: bílá a betonově šedá, grafit #1c1f22, signální oranžová #e8581c; Archivo 800 + Archivo
+   LAYOUT: lepivé menu, úvod s animací přes celou šířku, služby v mřížce, fáze propojené s animací, spolupráce, kontakt */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141618);--alt:light-dark(#f1f0ed,#1c1f22);--ink:light-dark(#1c1f22,#ecebe7);--mut:light-dark(#5b6067,#a3a8ae);--ac:#e8581c;--acd:light-dark(#c4430f,#ff7a42);--ln:light-dark(rgba(28,31,34,.12),rgba(255,255,255,.12));--dk:#1c1f22}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(56px,8vw,112px)}
+.lbl{display:inline-flex;align-items:center;gap:10px;color:var(--acd);font-weight:600;font-size:15px;margin-bottom:14px}
+.lbl::before{content:"";width:28px;height:3px;background:var(--ac)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:4px;font:600 16px Archivo,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn.pri{background:var(--ac);color:#fff}.btn.pri:hover{background:#c4430f}
+.btn.sec{border-color:currentColor;background:none;color:inherit}.btn.sec:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:var(--dk);color:#d9d7d2;font-size:13px;text-align:center;padding:7px 16px}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;text-decoration:none;letter-spacing:-.01em}
+.logo svg{flex:none}
+.menu{display:flex;gap:26px;margin-left:auto;list-style:none;padding:0}
+.menu a{text-decoration:none;font-weight:600;font-size:16px;padding:6px 0;border-bottom:2px solid transparent}
+.menu a:hover{border-color:var(--ac)}
+nav .btn{min-height:44px;padding:0 18px}
+#burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--ln);border-radius:4px;background:none;color:inherit;cursor:pointer}
+@media(max-width:860px){
+ #burger{display:grid;place-items:center}nav .btn{display:none}
+ .menu{position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;margin:0;background:var(--bg);border-bottom:1px solid var(--ln);display:none}
+ .menu.open{display:flex}.menu a{display:block;padding:14px max(4vw,16px);border:0;border-top:1px solid var(--ln)}
+}
+</style>
+<div class="demo">Ukázkový web vymyšlené firmy – návrh interaktivní animace, nejde o skutečnou nabídku.</div>
+<nav aria-label="Hlavní menu"><div class="wrap">
+ <a class="logo" href="#uvod"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M3 31V14L17 3l14 11v17" fill="none" stroke="var(--ac)" stroke-width="4"/><path d="M11 31V19h12v12" fill="none" stroke="currentColor" stroke-width="4"/></svg>Vzorový web</a>
+ <button id="burger" aria-expanded="false" aria-controls="menu" aria-label="Otevřít menu"><svg width="22" height="16" viewBox="0 0 22 16"><path d="M0 1h22M0 8h22M0 15h22" stroke="currentColor" stroke-width="2"/></svg></button>
+ <ul class="menu" id="menu"><li><a href="#sluzby">Služby</a></li><li><a href="#postup">Jak stavíme</a></li><li><a href="#spoluprace">Spolupráce</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
+ <a class="btn pri" href="#kontakt">Nezávazná poptávka</a>
+</div></nav>
+
+<style>
+.hero{padding-block:clamp(48px,7vw,96px);border-bottom:1px solid var(--ln)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 56px;align-items:end}
+.hero h1{font-size:clamp(38px,5.6vw,68px);letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--acd)}
+.hero p{color:var(--mut);margin:0 0 22px;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:860px){.hero-top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero" id="uvod"><div class="wrap">
+ <div class="hero-top">
+  <h1>Stavíme domy <em>od základů</em> po střechu</h1>
+  <div><p>Rodinné domy na klíč i hrubé stavby. V části Jak stavíme si celou stavbu projdete ve 3D ještě předtím, než začneme kopat.</p>
+  <div class="cta"><a class="btn pri" href="#kontakt">Chci nabídku</a><a class="btn sec" href="#postup">Projít stavbu ve 3D</a></div></div>
+ </div>
+</div></header>
+
+<style>
+.alt{background:var(--alt)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:40px}
+.head p{color:var(--mut);max-width:48ch;margin:0}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--ln);border:2px solid var(--ln)}
+.svc article{background:var(--bg);padding:30px 26px 34px;display:flex;flex-direction:column;gap:12px;transition:background .2s}
+.svc article:hover{background:var(--alt)}
+.svc svg{width:46px;height:46px}
+.svc h3{font-size:22px}.svc p{margin:0;color:var(--mut);font-size:16px}
+.svc .n{font-size:14px;color:var(--acd);font-weight:600}
+@media(max-width:1000px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.svc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="sluzby"><div class="wrap">
+ <div class="head"><div><div class="lbl">Služby</div><h2>Celá stavba z jedné ruky</h2></div><p>Od rozpočtu přes hrubou stavbu po předání klíčů. Jeden stavbyvedoucí, jeden harmonogram.</p></div>
+ <div class="svc" id="svc"></div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.list{list-style:none;margin:0;padding:0;counter-reset:s}
+.list button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 16px;width:100%;padding:18px 16px;border-left:3px solid var(--ln);cursor:pointer;transition:border-color .2s,background .2s}
+.list button:hover{background:color-mix(in srgb,var(--ac) 6%,transparent)}
+.list button[aria-current=true]{border-color:var(--ac);background:var(--bg)}
+.list i{grid-row:span 2;font:800 28px/1 Archivo,sans-serif;font-style:normal;color:var(--mut)}
+.list button[aria-current=true] i{color:var(--acd)}
+.list b{font-size:19px}.list span{color:var(--mut);font-size:15px}
+.list button:focus-visible{outline:3px solid var(--ac);outline-offset:-3px}
+.sticky{position:sticky;top:96px}
+.mini{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:#cfdae6;box-shadow:0 20px 40px -24px rgba(0,0,0,.4)}
+.mini iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.note{font-size:14px;color:var(--mut);margin-top:12px}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}.sticky{position:static}}
+</style>
+<section class="band alt" id="postup"><div class="wrap">
+ <div class="head"><div><div class="lbl">Jak stavíme</div><h2>Šest fází, žádná překvapení</h2></div><p>Klikněte na fázi a model vedle vám ukáže, co se na stavbě právě děje.</p></div>
+ <div class="steps">
+  <ol class="list" id="list"></ol>
+  <div class="sticky"><div class="mini"><iframe id="anim2" src="stavba/index.html" title="3D model k fázím stavby" loading="lazy" allow="fullscreen"></iframe></div>
+  <p class="note">Model je ilustrační, skutečná stavba vychází z vašeho projektu.</p></div>
+ </div>
+</div></section>
+
+<style>
+.coop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:c;position:relative}
+.coop li{list-style:none;padding:0 20px 0 0;position:relative}
+.coop li::before{counter-increment:c;content:counter(c);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--ac);color:#fff;font-weight:800;font-size:19px;margin-bottom:18px;position:relative;z-index:1}
+.coop li::after{content:"";position:absolute;top:23px;left:48px;right:0;border-top:2px dashed var(--ln)}
+.coop li:last-child::after{display:none}
+.coop b{display:block;font-size:19px;margin-bottom:6px}.coop span{color:var(--mut);font-size:15px;display:block}
+.coop-wrap{padding:0}
+@media(max-width:900px){.coop{grid-template-columns:minmax(0,1fr);gap:24px}.coop li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 18px;padding:0}.coop li::before{grid-row:span 2;margin:0}.coop li::after{top:52px;left:23px;right:auto;bottom:-24px;border-top:0;border-left:2px dashed var(--ln)}}
+</style>
+<section class="band" id="spoluprace"><div class="wrap">
+ <div class="head"><div><div class="lbl">Spolupráce</div><h2>Od první schůzky po klíče</h2></div></div>
+ <ol class="coop" id="coop"></ol>
+</div></section>
+
+<style>
+.contact{background:var(--dk);color:#ecebe7}
+.contact .lbl{color:#ff7a42}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px}
+.contact p{color:#b5b9be}
+.info{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:16px}
+.info li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;border-top:1px solid rgba(255,255,255,.14);padding-top:14px}
+.info span{color:#9a9fa5;font-size:15px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:#25292d;padding:clamp(20px,3vw,36px);border-radius:6px}
+label{display:grid;gap:6px;font-size:15px;font-weight:600}
+label.full{grid-column:1/-1}
+input,select,textarea{font:16px Archivo,sans-serif;color:#ecebe7;background:#1c1f22;border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:1px}
+form .btn{grid-column:1/-1;justify-self:start}
+#ok{grid-column:1/-1;margin:0;color:#ffb38f;min-height:1.6em}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="kontakt"><div class="wrap cgrid">
+ <div><div class="lbl">Kontakt</div><h2>Pojďme probrat váš dům</h2>
+ <p>Pošlete nám pár řádků o pozemku a představě. Ozveme se s termínem první schůzky.</p>
+ <ul class="info"><li><span>Telefon</span>+420 000 000 000</li><li><span>E-mail</span>info@example.cz</li><li><span>Kancelář</span>Ukázková 123, 000 00 Město</li><li><span>Provoz</span>Po–Pá 7:00–16:00</li></ul>
+ <p style="font-size:13px;margin-top:18px">Kontaktní údaje jsou ukázkové.</p></div>
+ <form id="form" novalidate>
+  <label>Jméno<input name="n" autocomplete="name" required></label>
+  <label>Telefon nebo e-mail<input name="c" autocomplete="email" required></label>
+  <label class="full">Co plánujete<select name="t"><option>Rodinný dům na klíč</option><option>Hrubá stavba</option><option>Rekonstrukce</option><option>Zatím nevím</option></select></label>
+  <label class="full">Zpráva<textarea name="m" placeholder="Pozemek, velikost domu, termín…"></textarea></label>
+  <button class="btn pri" type="submit">Odeslat poptávku</button>
+  <p id="ok" role="status"></p>
+ </form>
+</div></section>
+
+<style>
+footer{background:#141618;color:#9a9fa5;font-size:14px;padding:28px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+<footer><div class="wrap"><span>© Vzorový web – vymyšlená firma pro ukázku</span><span>Návrh webu s interaktivní 3D animací</span></div></footer>
+
+<script>
+{
+const ico={
+ dum:'<path d="M6 40V20L24 6l18 14v20z" fill="none" stroke="var(--ac)" stroke-width="3.5"/><path d="M18 40V28h12v12" fill="none" stroke="currentColor" stroke-width="3.5"/>',
+ cihla:'<path d="M4 14h40v10H4zM4 24h40v10H4z" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M24 14v10M14 24v10M34 24v10" stroke="var(--ac)" stroke-width="3.5"/>',
+ klic:'<circle cx="16" cy="24" r="9" fill="none" stroke="var(--ac)" stroke-width="3.5"/><path d="M25 24h18M37 24v7M43 24v5" fill="none" stroke="currentColor" stroke-width="3.5"/>',
+ plan:'<path d="M6 8h36v32H6z" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M6 22h18V8M24 30h18" fill="none" stroke="var(--ac)" stroke-width="3.5"/>'};
+const svc=[['dum','Domy na klíč','Kompletní stavba rodinného domu včetně vnitřních prací, připravená k nastěhování.'],
+ ['cihla','Hrubé stavby','Základy, zdivo, stropy a střecha. Dokončení si můžete zařídit po svém.'],
+ ['klic','Rekonstrukce','Přestavby, přístavby a nástavby stávajících domů s minimem prostojů.'],
+ ['plan','Rozpočet a projekt','Položkový rozpočet a harmonogram ještě před podpisem smlouvy.']];
+document.getElementById('svc').innerHTML=svc.map(([i,t,d],k)=>`<article><svg viewBox="0 0 48 48" aria-hidden="true">${ico[i]}</svg><span class="n">0${k+1}</span><h3>${t}</h3><p>${d}</p></article>`).join('');
+
+const ph=[[1,'Základy','Betonová deska s hydroizolací'],[2,'Obvodové zdi','Nosné zdivo z cihelných bloků'],[3,'Příčky','Vnitřní dělení na místnosti'],[4,'Okna a dveře','Osazení výplní otvorů'],[5,'Omítky a podlahy','Povrchy, obklady, dlažby'],[6,'Vybavení','Kuchyň, koupelna, nábytek'],[0,'Hotový dům','Střecha a předání klíčů']];
+const list=document.getElementById('list');
+list.innerHTML=ph.map(([p,t,d],k)=>`<li><button data-p="${p}" aria-current="${p===0}"><i>${p||'✓'}</i><b>${t}</b><span>${d}</span></button></li>`).join('');
+const a2=document.getElementById('anim2');
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;list.querySelectorAll('button').forEach(x=>x.setAttribute('aria-current',x===b));try{a2.contentWindow.postMessage({phase:+b.dataset.p},'*');}catch(_){}});
+
+const coop=[['Konzultace','Projdeme pozemek, projekt a vaše představy.'],['Rozpočet','Připravíme položkový rozpočet a harmonogram.'],['Smlouva','Pevná cena a termíny v jednom dokumentu.'],['Stavba','Pravidelné kontrolní dny a fotky z postupu.'],['Předání','Převezmete dům i s dokumentací.']];
+document.getElementById('coop').innerHTML=coop.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('');
+
+const bg=document.getElementById('burger'),mn=document.getElementById('menu');
+bg.addEventListener('click',()=>{const o=mn.classList.toggle('open');bg.setAttribute('aria-expanded',o);});
+mn.addEventListener('click',e=>{if(e.target.closest('a')){mn.classList.remove('open');bg.setAttribute('aria-expanded','false');}});
+
+const f=document.getElementById('form'),ok=document.getElementById('ok');
+f.addEventListener('submit',e=>{e.preventDefault();if(!f.n.value.trim()||!f.c.value.trim()){ok.textContent='Vyplňte prosím jméno a kontakt.';return;}ok.textContent='Děkujeme. Toto je ukázkový formulář, poptávka se nikam neodeslala.';f.reset();});
+}
+</script>
+</body>
+</html>
