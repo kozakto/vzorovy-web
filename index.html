@@ -31,6 +31,15 @@ a{color:inherit}
 .btn.sec{border-color:currentColor;background:none;color:inherit}.btn.sec:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 :focus-visible{outline:3px solid var(--ac);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* pohyb při scrollování: prvky přijíždějí od krajů do středu */
+[data-rv]{--x:0px;--y:0px;opacity:0;transform:translate(var(--x),var(--y));transition:opacity .9s ease,transform .9s cubic-bezier(.2,.75,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+[data-rv=l]{--x:-90px}[data-rv=r]{--x:90px}[data-rv=u]{--y:60px}
+[data-rv].in{opacity:1;transform:none}
+@supports (animation-timeline:view()){
+ [data-rv]{transition:none;opacity:1;transform:none;animation:rv linear both;animation-timeline:view();animation-range:entry calc(var(--i,0)*6%) cover calc(32% + var(--i,0)*6%)}
+}
+@keyframes rv{from{opacity:0;transform:translate(var(--x),var(--y))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){[data-rv]{opacity:1!important;transform:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -203,6 +212,17 @@ mn.addEventListener('click',e=>{if(e.target.closest('a')){mn.classList.remove('o
 
 const f=document.getElementById('form'),ok=document.getElementById('ok');
 f.addEventListener('submit',e=>{e.preventDefault();if(!f.n.value.trim()||!f.c.value.trim()){ok.textContent='Vyplňte prosím jméno a kontakt.';return;}ok.textContent='Děkujeme. Toto je ukázkový formulář, poptávka se nikam neodeslala.';f.reset();});
+/* označení prvků pro animaci při scrollování */
+const rv=(sel,dir,stag)=>document.querySelectorAll(sel).forEach((el,i)=>{el.dataset.rv=typeof dir==='function'?dir(i):dir;if(stag)el.style.setProperty('--i',i%4);});
+rv('.hero h1','l');rv('.hero-top>div','r');
+rv('section:not(#postup) .head>div','l');rv('section:not(#postup) .head>p','r');
+rv('.svc article',i=>i%2?'r':'l',true);
+rv('.coop li','u',true);
+rv('.cgrid>div','l');rv('#form','r');
+if(!CSS.supports('animation-timeline','view()')){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('[data-rv]').forEach(el=>io.observe(el));
+}
 }
 </script>
 </body>
